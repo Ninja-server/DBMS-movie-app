@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>MOVIE MANAGEMENT SYSTEM</h1>
+</header>
+
+<div class="container">
+
+    <h2>Movie Information</h2>
+
+    <form id="movieForm">
+
+        <input type="hidden" id="recordId">
+
+        <input id="movie_id" placeholder="Movie ID">
+        <input id="movie_name" placeholder="Movie Name" required>
+        <input id="release_date" placeholder="Release Date">
+        <input id="director" placeholder="Director">
+        <input id="cast_members" placeholder="Cast">
+        <input id="budget" placeholder="Budget">
+        <input id="duration" placeholder="Duration">
+        <input id="rating" placeholder="Rating">
+
+        <button type="submit">Save Movie</button>
+        <button type="button" onclick="clearForm()">Clear</button>
+
+    </form>
+
+    <h2>Search Movies</h2>
+
+    <input id="search" placeholder="Search movie">
+
+    <button onclick="searchMovies()">Search</button>
+    <button onclick="loadMovies()">Display All</button>
+
+    <h2>Movie Details</h2>
+
+    <div id="movieList"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,62 @@
+services:
+  frontend: 
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: frontend-prod:2.0
+    container_name: frontend-container
+    restart: always
+    depends_on: 
+      - backend
+    ports: 
+      - "80:80"
+    networks: 
+      - dbms-network
+  backend: 
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    image: backend-prod:2.0
+    container_name: backend-container
+    ports: 
+      - "5000:5000"
+    restart: always
+    networks: 
+      - dbms-network
+    environment: 
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      DB_HOST: database
+      DB_PORT: 5432
+    depends_on: 
+      database: 
+        condition: service_healthy
+  database: 
+    image: postgres:16-alpine
+    container_name: db_server
+    ports: 
+      - "5432:5432"
+    restart: always
+    environment: 
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      DB_HOST: database
+      DB_PORT: 5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes: 
+      - postgres_data:/var/lib/postgresql/data
+    networks: 
+      - dbms-network
+
+volumes: 
+  postgres_data: 
+
+networks: 
+  dbms-network: 
+    driver: bridge
